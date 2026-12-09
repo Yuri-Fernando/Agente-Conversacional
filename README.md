@@ -2,7 +2,7 @@
 
 ### n8n · GPT-4o-mini · LangChain · WhatsApp (EvolutionAPI) · Supabase · Redis · Trello · JavaScript
 
-![plataforma](https://img.shields.io/badge/plataforma-n8n-4a5563) ![license](https://img.shields.io/badge/license-n%C3%A3o%20definida-4a5563)
+![plataforma](https://img.shields.io/badge/plataforma-n8n-4a5563) ![license](https://img.shields.io/badge/license-MIT-4a5563)
 
 ## Status
 
@@ -459,4 +459,4 @@ Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
 
 ## Licença
 
-Sem licença definida no repositório; todos os direitos reservados ao autor.
+MIT — ver [LICENSE](LICENSE).
