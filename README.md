@@ -1,6 +1,8 @@
-# Agente Conversacional WhatsApp + Supabase + GPT-4o
+# 💬 Agente Conversacional WhatsApp + Supabase + GPT-4o — agente de atendimento e vendas em n8n com memória contextual e CRM
 
-### AI Automation · n8n · Conversational AI · CRM · SaaS · Marketing Automation
+### n8n · GPT-4o-mini · LangChain · WhatsApp (EvolutionAPI) · Supabase · Redis · Trello · JavaScript
+
+![plataforma](https://img.shields.io/badge/plataforma-n8n-4a5563) ![license](https://img.shields.io/badge/license-n%C3%A3o%20definida-4a5563)
 
 ## Status
 
@@ -12,7 +14,7 @@ O projeto faz parte de uma linha de experimentação voltada à construção de 
 
 ---
 
-## Sobre o projeto
+## Descrição / Contexto
 
 Este projeto implementa um fluxo completo desenvolvido no **n8n**, conectando WhatsApp, Supabase, Redis, GPT-4o-mini, Trello e APIs externas para criar um agente conversacional orientado a contexto.
 
@@ -41,7 +43,7 @@ O objetivo técnico é demonstrar como **automação, IA generativa, memória, C
 
 ---
 
-## Objetivo
+## 🎯 Objetivo
 
 O projeto foi desenvolvido para investigar aplicações de:
 
@@ -57,9 +59,9 @@ O projeto foi desenvolvido para investigar aplicações de:
 
 ---
 
-## Funcionalidades
+## ⚙️ Funcionalidades
 
-### Gestão de Leads
+#### Gestão de Leads
 
 - Captura automática de leads;
 - Criação de registros no Supabase;
@@ -68,7 +70,7 @@ O projeto foi desenvolvido para investigar aplicações de:
 - Histórico de interações;
 - Controle do estado do atendimento.
 
-### Controle de Interações
+#### Controle de Interações
 
 O workflow mantém uma contagem das interações do usuário e pode alternar para atendimento humano após atingir o limite configurado.
 
@@ -86,7 +88,7 @@ Limite atingido?
    └── Sim → Modo humano
 ```
 
-### Processamento de Mensagens
+#### Processamento de Mensagens
 
 O sistema diferencia tipos de mensagens recebidas:
 
@@ -99,7 +101,7 @@ O sistema diferencia tipos de mensagens recebidas:
 
 Também ignora mensagens enviadas pelo próprio bot, evitando processamento duplicado e possíveis loops.
 
-### Memória Conversacional
+#### Memória Conversacional
 
 O **Redis** armazena e recupera o histórico recente das conversas.
 
@@ -117,7 +119,7 @@ LLM
 Resposta personalizada
 ```
 
-### Geração de Respostas
+#### Geração de Respostas
 
 O agente utiliza **GPT-4o-mini** para gerar respostas contextualizadas.
 
@@ -133,7 +135,7 @@ A construção da resposta pode considerar:
 
 A implementação também explora uma persona de comunicação personalizada para os fluxos de marketing.
 
-### Integrações
+#### Integrações
 
 - Webhook;
 - EvolutionAPI;
@@ -142,7 +144,7 @@ A implementação também explora uma persona de comunicação personalizada par
 - Trello;
 - APIs REST externas.
 
-### Registro e Histórico
+#### Registro e Histórico
 
 O sistema cria logs das interações no Supabase para:
 
@@ -151,13 +153,13 @@ O sistema cria logs das interações no Supabase para:
 - Análise;
 - Controle das conversas.
 
-### SDR
+#### SDR
 
 A integração com Trello permite registrar leads com **call agendada** e organizar etapas específicas do fluxo comercial.
 
 ---
 
-# Arquitetura
+## 🏗️ Arquitetura
 
 ```text
                         ┌──────────────────┐
@@ -201,7 +203,7 @@ A integração com Trello permite registrar leads com **call agendada** e organi
 
 ---
 
-# Fluxo de Processamento
+## ⚙️ Funcionamento — Fluxo de Processamento
 
 ```text
 1. Usuário envia mensagem
@@ -235,7 +237,7 @@ A integração com Trello permite registrar leads com **call agendada** e organi
 
 ---
 
-# Tecnologias Utilizadas
+## 🛠️ Tecnologias
 
 | Categoria | Tecnologias |
 |---|---|
@@ -252,7 +254,7 @@ A integração com Trello permite registrar leads com **call agendada** e organi
 
 ---
 
-# Arquitetura de Dados
+## Arquitetura de Dados
 
 O **Supabase** atua como camada de persistência e CRM para:
 
@@ -267,7 +269,7 @@ O **Redis** é utilizado como camada de memória contextual de curto prazo.
 
 ---
 
-# Integração com Trello
+## Integração com Trello
 
 O Trello funciona como uma camada adicional do fluxo comercial para:
 
@@ -278,25 +280,25 @@ O Trello funciona como uma camada adicional do fluxo comercial para:
 
 ---
 
-# Casos de Uso
+## 🚀 Aplicações — Casos de Uso
 
-### Funil de Vendas Automatizado
+#### Funil de Vendas Automatizado
 
 Captura, qualificação, relacionamento e encaminhamento de leads.
 
-### SDR com Agente de IA
+#### SDR com Agente de IA
 
 Uso de IA para executar etapas iniciais do processo comercial.
 
-### Marketing Conversacional
+#### Marketing Conversacional
 
 Personalização de mensagens e interações com base em contexto e persona.
 
-### Retenção e Reativação
+#### Retenção e Reativação
 
 Uso do histórico recente para gerar abordagens personalizadas.
 
-### SaaS
+#### SaaS
 
 A arquitetura serve como base experimental para criação de produtos e serviços SaaS baseados em:
 
@@ -306,13 +308,13 @@ A arquitetura serve como base experimental para criação de produtos e serviço
 - Comunicação;
 - Marketing.
 
-### Personas de Marketing
+#### Personas de Marketing
 
 O fluxo pode ser adaptado para diferentes personas e estratégias de comunicação, incluindo contextos mais ousados ou provocativos, conforme o produto e o público-alvo.
 
 ---
 
-# Pesquisa em n8n, SaaS e Marketing
+## 🔬 Linha de Pesquisa — n8n, SaaS e Marketing
 
 Este projeto faz parte de uma linha contínua de **Pesquisa e Desenvolvimento em automação inteligente**, com foco especial em:
 
@@ -352,7 +354,7 @@ Ação
 
 ---
 
-# O que este projeto demonstra
+## O que este projeto demonstra
 
 - Desenvolvimento de agentes conversacionais;
 - Orquestração de workflows com n8n;
@@ -372,7 +374,32 @@ Ação
 
 ---
 
-# Limitações
+## 🖼️ Evidências
+
+<p align="center">
+<a href="Agente%20Whats.jpg"><img src="Agente%20Whats.jpg" width="620"></a>
+<br><sub>Captura do workflow do agente no n8n versionada no repositório.</sub>
+</p>
+
+---
+
+## ▶️ Como rodar localmente
+
+O repositório versiona a documentação e a captura do workflow; o JSON do workflow do n8n não está versionado. Para reproduzir, é preciso uma instância do n8n e credenciais próprias de EvolutionAPI (WhatsApp), Supabase, Redis, Trello e OpenAI, montando os nós conforme o Fluxo de Processamento descrito acima.
+
+---
+
+## 📁 Estrutura do repositório
+
+```text
+Agente-Conversacional/
+├── Agente Whats.jpg   # captura do workflow no n8n
+└── README.md
+```
+
+---
+
+## ⚠️ Limitações
 
 - O fluxo depende das APIs e serviços externos utilizados;
 - O comportamento da geração de respostas depende do modelo LLM;
@@ -383,7 +410,13 @@ Ação
 
 ---
 
-# Melhorias Futuras
+## 🗺️ Roadmap
+
+**F0 — Workflow conversacional** ✅ Concluída — WhatsApp → n8n → Supabase/Redis/Trello → GPT-4o-mini → resposta, conforme descrito acima.
+
+**F1 — Melhorias futuras** ⏳ Planejada — itens abaixo, nenhum implementado nesta versão.
+
+### 🔮 Melhorias Futuras
 
 - Arquitetura multi-tenant;
 - Dashboard SaaS;
@@ -403,7 +436,7 @@ Ação
 
 ---
 
-# Status Final
+## Status
 
 🔵 **Pesquisa / P&D — Projeto experimental de pesquisa aplicada**
 
@@ -413,10 +446,17 @@ O projeto permanece como base para novos experimentos, integrações e evoluçã
 
 ---
 
-# Autor
+## 🤖 Autor
 
 **Yuri Fernando Dubbern**
 
-AI/ML Engineer · Generative AI · Agentic AI · Intelligent Automation · n8n · SaaS · Marketing Automation
+Engenharia Elétrica · Ciência da Computação · Inteligência Artificial ·
+Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
 
 [LinkedIn](https://www.linkedin.com/in/yuridubbern) · [GitHub](https://github.com/Yuri-Fernando) · [Lattes](http://lattes.cnpq.br/7151392692642166) · [Linktree](https://linktr.ee/yuri.f.dubbern)
+
+---
+
+## Licença
+
+Sem licença definida no repositório; todos os direitos reservados ao autor.
