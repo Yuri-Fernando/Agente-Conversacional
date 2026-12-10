@@ -20,23 +20,19 @@ Este projeto implementa um fluxo completo desenvolvido no **n8n**, conectando Wh
 
 A arquitetura combina:
 
-```text
-WhatsApp
-   ↓
-Webhook / API
-   ↓
-n8n
-   ↓
-Lead + CRM
-   ├── Supabase
-   ├── Redis
-   └── Trello
-   ↓
-LLM / GPT-4o-mini
-   ↓
-Resposta contextual
-   ↓
-WhatsApp
+```mermaid
+flowchart TB
+    wa["WhatsApp"] --> hook["Webhook / API"]
+    hook --> n8n["n8n"]
+    subgraph crm["Lead + CRM"]
+        sb["Supabase"]
+        rd["Redis"]
+        tr["Trello"]
+    end
+    n8n --> crm
+    crm --> llm["LLM / GPT-4o-mini"]
+    llm --> resp["Resposta contextual"]
+    resp --> wa2["WhatsApp"]
 ```
 
 O objetivo técnico é demonstrar como **automação, IA generativa, memória, CRM e lógica comercial** podem ser integrados em um único workflow.
@@ -74,18 +70,14 @@ O projeto foi desenvolvido para investigar aplicações de:
 
 O workflow mantém uma contagem das interações do usuário e pode alternar para atendimento humano após atingir o limite configurado.
 
-```text
-Mensagem
-   ↓
-Identificação do usuário
-   ↓
-Consulta do lead
-   ↓
-Contagem de interações
-   ↓
-Limite atingido?
-   ├── Não → Atendimento por IA
-   └── Sim → Modo humano
+```mermaid
+flowchart TB
+    msg["Mensagem"] --> ident["Identificação do usuário"]
+    ident --> lead["Consulta do lead"]
+    lead --> cnt["Contagem de interações"]
+    cnt --> lim{"Limite atingido?"}
+    lim -->|"Não"| ia["Atendimento por IA"]
+    lim -->|"Sim"| hum["Modo humano"]
 ```
 
 #### Processamento de Mensagens
@@ -105,18 +97,15 @@ Também ignora mensagens enviadas pelo próprio bot, evitando processamento dupl
 
 O **Redis** armazena e recupera o histórico recente das conversas.
 
-```text
-Mensagem atual
-      ↓
-Redis
-      ↓
-Histórico recente
-      ↓
-Contexto
-      ↓
-LLM
-      ↓
-Resposta personalizada
+```mermaid
+flowchart TB
+    n1["Mensagem atual"]
+    n2["Redis"]
+    n3["Histórico recente"]
+    n4["Contexto"]
+    n5["LLM"]
+    n6["Resposta personalizada"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6
 ```
 
 #### Geração de Respostas
@@ -161,78 +150,44 @@ A integração com Trello permite registrar leads com **call agendada** e organi
 
 ## 🏗️ Arquitetura
 
-```text
-                        ┌──────────────────┐
-                        │     WhatsApp     │
-                        └────────┬─────────┘
-                                 │
-                                 ▼
-                        ┌──────────────────┐
-                        │ Webhook / API    │
-                        └────────┬─────────┘
-                                 │
-                                 ▼
-                        ┌──────────────────┐
-                        │       n8n        │
-                        │  Orquestração    │
-                        └────────┬─────────┘
-                                 │
-                ┌────────────────┼────────────────┐
-                ▼                ▼                ▼
-        ┌──────────────┐  ┌──────────────┐  ┌──────────────┐
-        │   Supabase   │  │    Redis     │  │    Trello    │
-        │   CRM / Logs │  │   Memória    │  │     SDR      │
-        └──────────────┘  └──────┬───────┘  └──────────────┘
-                                 │
-                                 ▼
-                        ┌──────────────────┐
-                        │   GPT-4o-mini    │
-                        │   LLM / Persona  │
-                        └────────┬─────────┘
-                                 │
-                                 ▼
-                        ┌──────────────────┐
-                        │ Resposta / Ação  │
-                        └────────┬─────────┘
-                                 │
-                                 ▼
-                        ┌──────────────────┐
-                        │     WhatsApp     │
-                        └──────────────────┘
+```mermaid
+flowchart TB
+    wa["WhatsApp"] --> hook["Webhook / API"]
+    hook --> n8n["n8n<br/>Orquestração"]
+    subgraph dados["Dados e CRM"]
+        sb["Supabase<br/>CRM / Logs"]
+        rd["Redis<br/>Memória"]
+        tr["Trello<br/>SDR"]
+    end
+    n8n --> sb
+    n8n --> rd
+    n8n --> tr
+    rd --> llm["GPT-4o-mini<br/>LLM / Persona"]
+    llm --> resp["Resposta / Ação"]
+    resp --> wa2["WhatsApp"]
 ```
 
 ---
 
 ## ⚙️ Funcionamento — Fluxo de Processamento
 
-```text
-1. Usuário envia mensagem
-        ↓
-2. Webhook recebe o evento
-        ↓
-3. n8n identifica o usuário
-        ↓
-4. Filtra o tipo de mensagem
-        ↓
-5. Verifica se a mensagem foi enviada pelo bot
-        ↓
-6. Cria ou consulta o lead no Supabase
-        ↓
-7. Recupera histórico no Redis
-        ↓
-8. Verifica limite de interações
-        ↓
-9. Monta contexto e persona
-        ↓
-10. Envia contexto ao GPT-4o-mini
-        ↓
-11. Gera resposta personalizada
-        ↓
-12. Registra a interação
-        ↓
-13. Executa ações comerciais
-        ↓
-14. Envia resposta via API
+```mermaid
+flowchart TB
+    n1["1. Usuário envia mensagem"]
+    n2["2. Webhook recebe o evento"]
+    n3["3. n8n identifica o usuário"]
+    n4["4. Filtra o tipo de mensagem"]
+    n5["5. Verifica se a mensagem foi enviada pelo bot"]
+    n6["6. Cria ou consulta o lead no Supabase"]
+    n7["7. Recupera histórico no Redis"]
+    n8["8. Verifica limite de interações"]
+    n9["9. Monta contexto e persona"]
+    n10["10. Envia contexto ao GPT-4o-mini"]
+    n11["11. Gera resposta personalizada"]
+    n12["12. Registra a interação"]
+    n13["13. Executa ações comerciais"]
+    n14["14. Envia resposta via API"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7 --> n8 --> n9 --> n10 --> n11 --> n12 --> n13 --> n14
 ```
 
 ---
@@ -338,18 +293,15 @@ A pesquisa explora como workflows construídos em n8n podem evoluir de automaç�
 
 A intenção é investigar arquiteturas capazes de combinar:
 
-```text
-Dados
-  ↓
-Contexto
-  ↓
-IA
-  ↓
-Decisão
-  ↓
-Automação
-  ↓
-Ação
+```mermaid
+flowchart LR
+    n1["Dados"]
+    n2["Contexto"]
+    n3["IA"]
+    n4["Decisão"]
+    n5["Automação"]
+    n6["Ação"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6
 ```
 
 ---
@@ -377,7 +329,7 @@ Ação
 ## 🖼️ Evidências
 
 <p align="center">
-<a href="Agente%20Whats.jpg"><img src="Agente%20Whats.jpg" width="620"></a>
+<a href="Agente%20Whats.jpg"><img src="Agente%20Whats.jpg" width="100%"></a>
 <br><sub>Captura do workflow do agente no n8n versionada no repositório.</sub>
 </p>
 
@@ -385,7 +337,7 @@ Ação
 
 ## ▶️ Como rodar localmente
 
-O repositório versiona a documentação e a captura do workflow; o JSON do workflow do n8n não está versionado. Para reproduzir, é preciso uma instância do n8n e credenciais próprias de EvolutionAPI (WhatsApp), Supabase, Redis, Trello e OpenAI, montando os nós conforme o Fluxo de Processamento descrito acima.
+Os workflows (.json) são mantidos privados por decisão do autor; este README documenta a arquitetura, o funcionamento e as evidências. Para reproduzir, é preciso uma instância do n8n e credenciais próprias de EvolutionAPI (WhatsApp), Supabase, Redis, Trello e OpenAI, montando os nós conforme o Fluxo de Processamento descrito acima.
 
 ---
 
